@@ -30,8 +30,10 @@ public class PdfGenerator {
             Document document = new Document(pdf);
             document.setMargins(30, 30, 30, 30);
 
-            PdfFont normalFont = PdfFontFactory.createFont("Helvetica");
-            PdfFont boldFont = PdfFontFactory.createFont("Helvetica-Bold");
+            PdfFont normalFont = PdfFontFactory.createFont("src/main/resources/fonts/NotoSans-Regular.ttf",
+                    PdfFontFactory.EmbeddingStrategy.PREFER_EMBEDDED);
+            PdfFont boldFont = PdfFontFactory.createFont("src/main/resources/fonts/NotoSans-Bold.ttf",
+                    PdfFontFactory.EmbeddingStrategy.PREFER_EMBEDDED);
 
             LocalDate endDate = data.startDate.plusWeeks(data.weeks).minusDays(1);
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
@@ -39,7 +41,7 @@ public class PdfGenerator {
 
             Paragraph header = new Paragraph(dateRange)
                     .setFont(boldFont)
-                    .setFontSize(15)
+                    .setFontSize(20)
                     .setTextAlignment(TextAlignment.CENTER)
                     .setMargin(0)
                     .setMultipliedLeading(1);
@@ -108,7 +110,7 @@ public class PdfGenerator {
 
             Paragraph secondHeader = new Paragraph(dateRange)
                     .setFont(boldFont)
-                    .setFontSize(15)
+                    .setFontSize(20)
                     .setTextAlignment(TextAlignment.CENTER)
                     .setMargin(0)
                     .setMultipliedLeading(1);
@@ -118,11 +120,14 @@ public class PdfGenerator {
             if (!data.announcements.isEmpty()) {
                 document.add(new Paragraph("Ogłoszenia:").setFont(boldFont).setMargin(0).setMultipliedLeading(1));
                 for (Announcement ann : data.announcements) {
-                    document.add(new Paragraph("    " + ann.text)
+                    document.add(new Paragraph(ann.text)
                             .setFont(normalFont)
+                            .setFontSize(15)
                             .setMargin(0)
-                            .setMarginBottom(2)
-                            .setMultipliedLeading(1));
+                            .setMarginTop(5)
+                            .setFirstLineIndent(20)
+                            .setMultipliedLeading(1.2f)
+                    );
                 }
             }
 

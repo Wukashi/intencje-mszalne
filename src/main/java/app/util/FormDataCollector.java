@@ -1,5 +1,6 @@
 package app.util;
 
+import app.gui.AnnouncementsPanel;
 import app.gui.DayPanel;
 import app.model.Announcement;
 import app.model.Day;
@@ -8,6 +9,7 @@ import app.model.FormData;
 
 import javax.swing.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -20,7 +22,7 @@ public class FormDataCollector {
     private final JTextField accountField;
     private final JTextField phoneField;
     private final List<DayPanel> dayPanels;
-    private final List<Announcement> announcements;
+    private final AnnouncementsPanel announcementsPanel;
 
     public FormDataCollector(JTextField startDateField,
                              JSpinner weeksSpinner,
@@ -29,7 +31,7 @@ public class FormDataCollector {
                              JTextField accountField,
                              JTextField phoneField,
                              List<DayPanel> dayPanels,
-                             List<Announcement> announcements) {
+                             AnnouncementsPanel announcementsPanel) {
         this.startDateField = startDateField;
         this.weeksSpinner = weeksSpinner;
         this.daySpacingSpinner = daySpacingSpinner;
@@ -37,7 +39,7 @@ public class FormDataCollector {
         this.accountField = accountField;
         this.phoneField = phoneField;
         this.dayPanels = dayPanels;
-        this.announcements = announcements;
+        this.announcementsPanel = announcementsPanel;
     }
 
     public FormData collectFormData() {
@@ -49,7 +51,14 @@ public class FormDataCollector {
         data.weekSpacing = (int) weekSpacingSpinner.getValue();
         data.account = accountField.getText();
         data.phone = phoneField.getText();
-        data.announcements = announcements;
+
+        data.announcements = new ArrayList<>();
+        for (JTextArea ta : announcementsPanel.getAnnouncementAreas()) {
+            String text = ta.getText().trim();
+            if (!text.isEmpty()) {
+                data.announcements.add(new Announcement(text));
+            }
+        }
 
         for (DayPanel dp : dayPanels) {
             LocalDate date = dp.getDate();

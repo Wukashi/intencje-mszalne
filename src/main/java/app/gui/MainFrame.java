@@ -44,15 +44,6 @@ public class MainFrame extends JFrame {
     }
 
     private void initCollector() {
-        java.util.List<Announcement> announcementList = new ArrayList<>();
-
-        for (JTextArea ta : announcementsPanel.getAnnouncementAreas()) {
-            String text = ta.getText().trim();
-            if (!text.isEmpty()) {
-                announcementList.add(new Announcement(text));
-            }
-        }
-
         collector = new FormDataCollector(
                 topPanel.getStartDateField(),
                 topPanel.getWeeksSpinner(),
@@ -61,9 +52,10 @@ public class MainFrame extends JFrame {
                 settingsPanel.getAccountField(),
                 settingsPanel.getPhoneField(),
                 daysPanel.getDayPanels(),
-                announcementList
+                announcementsPanel
         );
     }
+
 
     public FormDataCollector getCollector() {
         return collector;
